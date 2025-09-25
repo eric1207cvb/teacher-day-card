@@ -1,0 +1,667 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Noto Sans TC', sans-serif;
+    background: linear-gradient(45deg, #ff9a9e, #fecfef, #a8edea, #fed6e3, #d299c2, #fef9d7);
+    background-size: 400% 400%;
+    animation: gradientShift 8s ease infinite;
+    min-height: 100vh;
+    color: #333;
+    overflow-x: hidden;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* 主標題 */
+.hero {
+    text-align: center;
+    padding: 40px 20px;
+    position: relative;
+    margin-bottom: 40px;
+}
+
+.floating-elements {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.floating-elements::before,
+.floating-elements::after {
+    content: '💖';
+    position: absolute;
+    font-size: 2rem;
+    animation: float 6s ease-in-out infinite;
+}
+
+.floating-elements::before {
+    top: 20%;
+    left: 10%;
+    animation-delay: 0s;
+    content: '🌟';
+}
+
+.floating-elements::after {
+    top: 60%;
+    right: 15%;
+    animation-delay: 3s;
+    content: '🎈';
+}
+
+/* 彩虹文字效果 */
+.rainbow-text {
+    background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4, #feca57, #ff9ff3, #54a0ff);
+    background-size: 400% 400%;
+    animation: rainbow 3s ease infinite;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+@keyframes rainbow {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+/* 彈跳標題 */
+.bouncy-title {
+    animation: bounce 2s ease-in-out infinite;
+    font-size: 2.8rem;
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-15px); }
+    60% { transform: translateY(-8px); }
+}
+
+/* 搖擺文字 */
+.wiggle-text {
+    animation: wiggle 2s ease-in-out infinite;
+    font-size: 2.2rem;
+    color: #673ab7;
+    margin-bottom: 15px;
+}
+
+@keyframes wiggle {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(3deg); }
+    75% { transform: rotate(-3deg); }
+}
+
+/* 脈衝文字 */
+.pulse-text {
+    animation: pulse 2s ease-in-out infinite;
+    font-size: 1.3rem;
+    color: #666;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.05); opacity: 0.8; }
+}
+
+/* 跳舞表情符號 */
+.dancing-emojis {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.dancing-emoji {
+    font-size: 2.5rem;
+    animation: dance 1.5s ease-in-out infinite;
+    display: inline-block;
+}
+
+.dancing-emoji:nth-child(1) { animation-delay: 0s; }
+.dancing-emoji:nth-child(2) { animation-delay: 0.2s; }
+.dancing-emoji:nth-child(3) { animation-delay: 0.4s; }
+.dancing-emoji:nth-child(4) { animation-delay: 0.6s; }
+.dancing-emoji:nth-child(5) { animation-delay: 0.8s; }
+
+@keyframes dance {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    25% { transform: translateY(-10px) rotate(5deg); }
+    50% { transform: translateY(0) rotate(0deg); }
+    75% { transform: translateY(-5px) rotate(-5deg); }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(10deg); }
+}
+
+.hero h1 {
+    font-size: 2.8rem;
+    color: #e91e63;
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+.hero h2 {
+    font-size: 2.2rem;
+    color: #673ab7;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 1.3rem;
+    color: #666;
+}
+
+/* 主要內容 */
+.main-content {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+/* 照片區域 */
+.photo-section {
+    display: flex;
+    justify-content: center;
+}
+
+.photo-container {
+    position: relative;
+    max-width: 600px;
+    width: 100%;
+    border-radius: 25px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    transition: all 0.3s ease;
+}
+
+.photo-container:hover {
+    transform: translateY(-10px) rotate(2deg);
+    box-shadow: 0 30px 60px rgba(255,105,180,0.4);
+    animation: photoGlow 1s ease-in-out infinite alternate;
+}
+
+@keyframes photoGlow {
+    from { box-shadow: 0 30px 60px rgba(255,105,180,0.4); }
+    to { box-shadow: 0 30px 60px rgba(138,43,226,0.6); }
+}
+
+.main-photo {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: all 0.3s ease;
+}
+
+.photo-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,0.7));
+    color: white;
+    padding: 30px;
+    transform: translateY(100%);
+    transition: all 0.3s ease;
+}
+
+.photo-container:hover .photo-overlay {
+    transform: translateY(0);
+}
+
+.photo-info h3 {
+    font-size: 1.5rem;
+    margin-bottom: 8px;
+}
+
+.photo-info p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+/* 感謝訊息區 */
+.thank-message {
+    display: flex;
+    justify-content: center;
+}
+
+.message-card {
+    background: white;
+    border-radius: 25px;
+    padding: 40px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    max-width: 600px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    animation: cardFloat 4s ease-in-out infinite;
+}
+
+@keyframes cardFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+}
+
+.sparkle-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);
+    animation: sparkle 3s linear infinite;
+}
+
+@keyframes sparkle {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.message-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, #e91e63, #ff5722, #673ab7);
+}
+
+.message-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 25px;
+}
+
+.message-icon {
+    font-size: 2.5rem;
+    margin-right: 15px;
+}
+
+.message-header h2 {
+    font-size: 2rem;
+    color: #e91e63;
+}
+
+.message-content {
+    text-align: center;
+}
+
+.main-message {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 20px;
+    line-height: 1.4;
+}
+
+.sub-message {
+    font-size: 1.2rem;
+    color: #666;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+.gratitude-icons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.gratitude-icons span {
+    font-size: 2rem;
+    animation: bounce 2s ease-in-out infinite;
+}
+
+.gratitude-icons span:nth-child(1) { animation-delay: 0s; }
+.gratitude-icons span:nth-child(2) { animation-delay: 0.5s; }
+.gratitude-icons span:nth-child(3) { animation-delay: 1s; }
+.gratitude-icons span:nth-child(4) { animation-delay: 1.5s; }
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-10px); }
+    60% { transform: translateY(-5px); }
+}
+
+/* 互動區域 */
+.interaction-section {
+    text-align: center;
+}
+
+.thank-btn {
+    background: linear-gradient(45deg, #e91e63, #ff5722);
+    color: white;
+    border: none;
+    padding: 20px 40px;
+    border-radius: 50px;
+    font-size: 1.3rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 25px rgba(233, 30, 99, 0.3);
+    margin-bottom: 30px;
+}
+
+.thank-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(233, 30, 99, 0.4);
+}
+
+.thank-btn:active {
+    transform: translateY(-2px);
+}
+
+.gratitude-display {
+    min-height: 150px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.gratitude-item {
+    font-size: 3rem;
+    animation: gratitudePop 2.5s ease-in-out;
+}
+
+@keyframes gratitudePop {
+    0% {
+        opacity: 0;
+        transform: scale(0) rotate(0deg);
+    }
+    30% {
+        opacity: 1;
+        transform: scale(1.3) rotate(180deg);
+    }
+    70% {
+        opacity: 1;
+        transform: scale(1.1) rotate(270deg);
+    }
+    100% {
+        opacity: 0.8;
+        transform: scale(1) rotate(360deg);
+    }
+}
+
+/* 頁尾 */
+footer {
+    text-align: center;
+    padding: 40px 20px;
+    background: rgba(255,255,255,0.9);
+    border-radius: 20px;
+    margin-top: 50px;
+}
+
+footer p {
+    margin: 10px 0;
+    color: #666;
+}
+
+footer p:first-child {
+    font-size: 1.3rem;
+    font-weight: 500;
+    color: #e91e63;
+}
+
+/* 響應式設計 */
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 2.2rem;
+    }
+    
+    .hero h2 {
+        font-size: 1.8rem;
+    }
+    
+    .hero p {
+        font-size: 1.1rem;
+    }
+    
+    .message-card {
+        padding: 30px 20px;
+        margin: 0 10px;
+    }
+    
+    .main-message {
+        font-size: 1.5rem;
+    }
+    
+    .sub-message {
+        font-size: 1.1rem;
+    }
+    
+    .thank-btn {
+        padding: 18px 35px;
+        font-size: 1.2rem;
+    }
+    
+    .photo-container {
+        margin: 0 10px;
+    }
+    
+    .gratitude-icons {
+        gap: 15px;
+    }
+    
+    .gratitude-icons span {
+        font-size: 1.8rem;
+    }
+}/*
+ 旋轉圖標 */
+.rotating-icon {
+    animation: rotate 3s linear infinite;
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* 彩色文字 */
+.colorful-text {
+    background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #feca57);
+    background-size: 400% 400%;
+    animation: colorShift 2s ease infinite;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+@keyframes colorShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+/* 彩虹訊息 */
+.rainbow-message {
+    background: linear-gradient(45deg, #ff9a9e, #fecfef, #a8edea, #fed6e3);
+    background-size: 400% 400%;
+    animation: messageRainbow 4s ease infinite;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: bold;
+}
+
+@keyframes messageRainbow {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+/* 彈跳文字 */
+.bouncing-text {
+    animation: textBounce 2s ease-in-out infinite;
+}
+
+@keyframes textBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+/* 跳躍圖標 */
+.jumping-icons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.jumping-icon {
+    font-size: 2rem;
+    animation: jump 1.5s ease-in-out infinite;
+    display: inline-block;
+}
+
+.jumping-icon:nth-child(1) { animation-delay: 0s; }
+.jumping-icon:nth-child(2) { animation-delay: 0.2s; }
+.jumping-icon:nth-child(3) { animation-delay: 0.4s; }
+.jumping-icon:nth-child(4) { animation-delay: 0.6s; }
+.jumping-icon:nth-child(5) { animation-delay: 0.8s; }
+.jumping-icon:nth-child(6) { animation-delay: 1s; }
+
+@keyframes jump {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-15px) scale(1.2); }
+}
+
+/* 彩虹按鈕 */
+.rainbow-btn {
+    background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4, #feca57, #ff9ff3);
+    background-size: 400% 400%;
+    animation: buttonRainbow 3s ease infinite;
+    color: white;
+    border: none;
+    padding: 20px 40px;
+    border-radius: 50px;
+    font-size: 1.3rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    margin: 10px;
+    position: relative;
+    overflow: hidden;
+}
+
+@keyframes buttonRainbow {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+.rainbow-btn:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+}
+
+.fun-btn, .dance-btn {
+    background: linear-gradient(45deg, #667eea, #764ba2);
+    color: white;
+    border: none;
+    padding: 18px 35px;
+    border-radius: 50px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 20px rgba(102,126,234,0.3);
+    margin: 10px;
+    animation: buttonPulse 2s ease-in-out infinite;
+}
+
+.dance-btn {
+    background: linear-gradient(45deg, #f093fb, #f5576c);
+    box-shadow: 0 8px 20px rgba(240,147,251,0.3);
+}
+
+@keyframes buttonPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+}
+
+.fun-btn:hover, .dance-btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    animation: buttonWiggle 0.5s ease-in-out;
+}
+
+@keyframes buttonWiggle {
+    0%, 100% { transform: translateY(-3px) scale(1.05) rotate(0deg); }
+    25% { transform: translateY(-3px) scale(1.05) rotate(2deg); }
+    75% { transform: translateY(-3px) scale(1.05) rotate(-2deg); }
+}
+
+.btn-text {
+    margin-right: 8px;
+}
+
+.btn-emoji {
+    animation: emojiSpin 2s linear infinite;
+}
+
+@keyframes emojiSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* 更活潑的頁尾 */
+footer {
+    text-align: center;
+    padding: 40px 20px;
+    background: rgba(255,255,255,0.9);
+    border-radius: 20px;
+    margin-top: 50px;
+    animation: footerGlow 4s ease-in-out infinite alternate;
+}
+
+@keyframes footerGlow {
+    from { box-shadow: 0 0 20px rgba(255,182,193,0.5); }
+    to { box-shadow: 0 0 30px rgba(138,43,226,0.7); }
+}
+
+/* 響應式調整 */
+@media (max-width: 768px) {
+    .dancing-emojis {
+        gap: 10px;
+    }
+    
+    .dancing-emoji {
+        font-size: 2rem;
+    }
+    
+    .jumping-icons {
+        gap: 10px;
+    }
+    
+    .jumping-icon {
+        font-size: 1.5rem;
+    }
+    
+    .rainbow-btn, .fun-btn, .dance-btn {
+        padding: 15px 25px;
+        font-size: 1.1rem;
+        margin: 8px;
+    }
+}
